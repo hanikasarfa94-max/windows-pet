@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon />
+    <StartupObject>WindowsPet.App.App</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WindowsPet.Domain\WindowsPet.Domain.csproj" />
+    <ProjectReference Include="..\WindowsPet.Engine\WindowsPet.Engine.csproj" />
+    <ProjectReference Include="..\WindowsPet.Renderer\WindowsPet.Renderer.csproj" />
+    <ProjectReference Include="..\WindowsPet.Infrastructure\WindowsPet.Infrastructure.csproj" />
+    <ProjectReference Include="..\WindowsPet.Llm\WindowsPet.Llm.csproj" />
+  </ItemGroup>
+</Project>

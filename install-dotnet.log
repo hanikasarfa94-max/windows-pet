@@ -1,0 +1,241 @@
+﻿dotnet-install: Note that the intended use of this script is for Continuous Int
+egration (CI) scenarios, where:
+dotnet-install: - The SDK needs to be installed without user interaction and wi
+thout admin rights.
+dotnet-install: - The SDK installation doesn't need to persist across multiple 
+CI runs.
+dotnet-install: To set up a development environment or to run apps, use install
+ers rather than this script. Visit https://dotnet.microsoft.com/download to get
+ the installer.
+
+dotnet-install: Get-CLIArchitecture-From-Architecture -Architecture "<auto>"
+dotnet-install: Get-Machine-Architecture 
+执行带有以下参数的操作“枚举 CimInstance”:“'namespaceName' = root\cimv2,'className' = CIM_Ope
+ratingSystem”。
+完成操作“枚举 CimInstance”。
+dotnet-install: Get-NormalizedQuality -Quality ""
+dotnet-install: Normalized quality: ''
+dotnet-install: Get-NormalizedChannel -Channel "8.0"
+dotnet-install: Normalized channel: '8.0'
+dotnet-install: Get-NormalizedProduct -Runtime ""
+dotnet-install: Normalized product: 'dotnet-sdk'
+dotnet-install: Action 'Product discovery' took 0.2581677 seconds
+dotnet-install: Resolve-Installation-Path -InstallDir ".\.dotnet"
+dotnet-install: InstallRoot: .\.dotnet
+Initialized feeds: https://builds.dotnet.microsoft.com/dotnet https://ci.dot.ne
+t/public
+dotnet-install: Get-AkaMSDownloadLink -Channel "8.0" -Quality "" -Internal "Fal
+se" -Product "dotnet-sdk" -Architecture "x64"
+dotnet-install: Retrieving primary payload URL from aka.ms link for channel: '8
+.0', quality: '' product: 'dotnet-sdk', os: 'win', architecture: 'x64'.
+dotnet-install: Constructed aka.ms link: 'https://aka.ms/dotnet/8.0/dotnet-sdk-
+win-x64.zip'.
+dotnet-install: Received response:
+StatusCode: 301, ReasonPhrase: 'Moved Permanently', Version: 1.1, Content: Syst
+em.Net.Http.StreamContent, Headers:
+{
+  Request-Context: appId=cid-v1:d94c0f68-64bf-4036-8409-a0e761bb7ee1
+  X-Response-Cache-Status: True
+  Pragma: no-cache
+  Connection: keep-alive
+  Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+  Cache-Control: no-store, no-cache, max-age=0
+  Date: Sat, 21 Mar 2026 09:38:07 GMT
+  Location: https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.419/dotnet-sdk-8
+.0.419-win-x64.zip
+  Server: Kestrel
+  Content-Length: 0
+  Expires: Sat, 21 Mar 2026 09:38:07 GMT
+}
+dotnet-install: The redirect location retrieved: 'https://builds.dotnet.microso
+ft.com/dotnet/Sdk/8.0.419/dotnet-sdk-8.0.419-win-x64.zip'.
+dotnet-install: Received response:
+StatusCode: 200, ReasonPhrase: 'OK', Version: 1.1, Content: System.Net.Http.Str
+eamContent, Headers:
+{
+  x-ms-request-id: cdbcb6f5-601e-005b-3ac3-b05c5b000000
+  x-ms-version: 2009-09-19
+  x-ms-lease-status: unlocked
+  x-ms-blob-type: BlockBlob
+  Connection: keep-alive
+  Akamai-GRN: 0.8c771302.1774085888.69623134
+  Cache-Control: public, max-age=726690
+  Date: Sat, 21 Mar 2026 09:38:08 GMT
+  ETag: 0x8DE7ECC1806744F
+  Content-Length: 286001453
+  Content-Type: application/octet-stream
+  Last-Modified: Tue, 10 Mar 2026 17:40:17 GMT
+}
+dotnet-install: Retrieved primary named payload URL from aka.ms link: 'https://
+builds.dotnet.microsoft.com/dotnet/Sdk/8.0.419/dotnet-sdk-8.0.419-win-x64.zip'.
+dotnet-install: Downloading using legacy url will not be attempted.
+dotnet-install: Version: '8.0.419'.
+dotnet-install: Get-Product-Version -SpecificVersion "8.0.419" -PackageDownload
+Link "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.419/dotnet-sdk-8.0.419
+-win-x64.zip"
+dotnet-install: Get-Product-Version-Url -Flattened "True" -AzureFeed "" -Specif
+icVersion "8.0.419" -PackageDownloadLink "https://builds.dotnet.microsoft.com/d
+otnet/Sdk/8.0.419/dotnet-sdk-8.0.419-win-x64.zip"
+dotnet-install: Constructed productVersion link: https://builds.dotnet.microsof
+t.com/dotnet/Sdk/8.0.419/sdk-productVersion.txt
+dotnet-install: Get-Product-Version-Url -Flattened "False" -AzureFeed "" -Speci
+ficVersion "8.0.419" -PackageDownloadLink "https://builds.dotnet.microsoft.com/
+dotnet/Sdk/8.0.419/dotnet-sdk-8.0.419-win-x64.zip"
+dotnet-install: Constructed productVersion link: https://builds.dotnet.microsof
+t.com/dotnet/Sdk/8.0.419/productVersion.txt
+dotnet-install: Checking for the existence of https://builds.dotnet.microsoft.c
+om/dotnet/Sdk/8.0.419/sdk-productVersion.txt
+dotnet-install: Product version: '8.0.419'.
+dotnet-install: Generated aka.ms link https://builds.dotnet.microsoft.com/dotne
+t/Sdk/8.0.419/dotnet-sdk-8.0.419-win-x64.zip with version 8.0.419
+dotnet-install: Checking if the version 8.0.419 is already installed
+dotnet-install: Is-Dotnet-Package-Installed -InstallRoot ".\.dotnet" -RelativeP
+athToPackage "sdk" -SpecificVersion "8.0.419"
+dotnet-install: Is-Dotnet-Package-Installed: DotnetPackagePath=.\.dotnet\sdk\8.
+0.419
+dotnet-install: Failed to check the disk space. Installation will continue, but
+ it may fail if you do not have enough disk space.
+dotnet-install: Action 'Installation directory preparation' took 0.0001059 seco
+nds
+dotnet-install: Zip path: C:\Users\swqyh\AppData\Local\Temp\taaazi5o.qdz
+dotnet-install: Downloading "aka.ms" link https://builds.dotnet.microsoft.com/d
+otnet/Sdk/8.0.419/dotnet-sdk-8.0.419-win-x64.zip
+HEAD with 0-byte payload
+received 286001453-byte response of content type application/octet-stream
+dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.
+419/dotnet-sdk-8.0.419-win-x64.zip size is 286001453 bytes.
+dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/
+8.0.419/dotnet-sdk-8.0.419-win-x64.zip size is 286001453 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Action 'Package download' took 107.493509 seconds
+dotnet-install: Download succeeded.
+dotnet-install: Extracting the archive.
+dotnet-install: Extract-Dotnet-Package -ZipPath "C:\Users\swqyh\AppData\Local\T
+emp\taaazi5o.qdz" -OutPath ".\.dotnet"
+dotnet-install: Get-List-Of-Directories-And-Versions-To-Unpack-From-Dotnet-Pack
+age -Zip "System.IO.Compression.ZipArchive" -OutPath ".\.dotnet"
+dotnet-install: Directories to unpack: host/fxr/8.0.25/;packs/Microsoft.AspNetC
+ore.App.Ref/8.0.25/;packs/Microsoft.NETCore.App.Host.win-arm64/8.0.25/;packs/Mi
+crosoft.NETCore.App.Host.win-x64/8.0.25/;packs/Microsoft.NETCore.App.Host.win-x
+86/8.0.25/;packs/Microsoft.NETCore.App.Ref/8.0.25/;packs/Microsoft.WindowsDeskt
+op.App.Ref/8.0.25/;packs/NETStandard.Library.Ref/2.1.0/;sdk/8.0.419/;sdk-manife
+sts/8.0.100/;shared/Microsoft.AspNetCore.App/8.0.25/;shared/Microsoft.NETCore.A
+pp/8.0.25/;shared/Microsoft.WindowsDesktop.App/8.0.25/;templates/8.0.25/
+dotnet-install: Action 'Package extraction' took 29.539264 seconds
+dotnet-install: Checking installation: version = 8.0.419
+dotnet-install: Is-Dotnet-Package-Installed -InstallRoot ".\.dotnet" -RelativeP
+athToPackage "sdk" -SpecificVersion "8.0.419"
+dotnet-install: Is-Dotnet-Package-Installed: DotnetPackagePath=.\.dotnet\sdk\8.
+0.419
+dotnet-install: The temporary file "C:\Users\swqyh\AppData\Local\Temp\taaazi5o.
+qdz" was removed.
+dotnet-install: Current process PATH already contains "D:\360MoveData\Users\swq
+yh\Desktop\windows-pet\.dotnet\"
+dotnet-install: Action 'Setting up shell environment' took 0.0003222 seconds
+dotnet-install: Note that the script does not ensure your Windows version is su
+pported during the installation.
+dotnet-install: To check the list of supported versions, go to https://learn.mi
+crosoft.com/dotnet/core/install/windows#supported-versions
+dotnet-install: Installed version is 8.0.419
+dotnet-install: Installation finished
+dotnet-install: Note that the intended use of this script is for Continuous Int
+egration (CI) scenarios, where:
+dotnet-install: - The SDK needs to be installed without user interaction and wi
+thout admin rights.
+dotnet-install: - The SDK installation doesn't need to persist across multiple 
+CI runs.
+dotnet-install: To set up a development environment or to run apps, use install
+ers rather than this script. Visit https://dotnet.microsoft.com/download to get
+ the installer.
+
+dotnet-install: Get-CLIArchitecture-From-Architecture -Architecture "<auto>"
+dotnet-install: Get-Machine-Architecture 
+执行带有以下参数的操作“枚举 CimInstance”:“'namespaceName' = root\cimv2,'className' = CIM_Ope
+ratingSystem”。
+完成操作“枚举 CimInstance”。
+dotnet-install: Get-NormalizedQuality -Quality ""
+dotnet-install: Normalized quality: ''
+dotnet-install: Get-NormalizedChannel -Channel "8.0"
+dotnet-install: Normalized channel: '8.0'
+dotnet-install: Get-NormalizedProduct -Runtime "dotnet"
+dotnet-install: Normalized product: 'dotnet-runtime'
+dotnet-install: Action 'Product discovery' took 0.6910562 seconds
+dotnet-install: Resolve-Installation-Path -InstallDir ".\.dotnet"
+dotnet-install: InstallRoot: .\.dotnet
+Initialized feeds: https://builds.dotnet.microsoft.com/dotnet https://ci.dot.ne
+t/public
+dotnet-install: Get-AkaMSDownloadLink -Channel "8.0" -Quality "" -Internal "Fal
+se" -Product "dotnet-runtime" -Architecture "x64"
+dotnet-install: Retrieving primary payload URL from aka.ms link for channel: '8
+.0', quality: '' product: 'dotnet-runtime', os: 'win', architecture: 'x64'.
+dotnet-install: Constructed aka.ms link: 'https://aka.ms/dotnet/8.0/dotnet-runt
+ime-win-x64.zip'.
+dotnet-install: Received response:
+StatusCode: 301, ReasonPhrase: 'Moved Permanently', Version: 1.1, Content: Syst
+em.Net.Http.StreamContent, Headers:
+{
+  Request-Context: appId=cid-v1:d94c0f68-64bf-4036-8409-a0e761bb7ee1
+  X-Response-Cache-Status: True
+  Pragma: no-cache
+  Connection: keep-alive
+  Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+  Cache-Control: no-store, no-cache, max-age=0
+  Date: Sat, 21 Mar 2026 09:40:29 GMT
+  Location: https://builds.dotnet.microsoft.com/dotnet/Runtime/8.0.25/dotnet-ru
+ntime-8.0.25-win-x64.zip
+  Server: Kestrel
+  Content-Length: 0
+  Expires: Sat, 21 Mar 2026 09:40:29 GMT
+}
+dotnet-install: The redirect location retrieved: 'https://builds.dotnet.microso
+ft.com/dotnet/Runtime/8.0.25/dotnet-runtime-8.0.25-win-x64.zip'.
+dotnet-install: Received response:
+StatusCode: 200, ReasonPhrase: 'OK', Version: 1.1, Content: System.Net.Http.Str
+eamContent, Headers:
+{
+  x-ms-request-id: 482fe66a-d01e-003c-3fcd-b74ca7000000
+  x-ms-version: 2009-09-19
+  x-ms-lease-status: unlocked
+  x-ms-blob-type: BlockBlob
+  Connection: keep-alive
+  Akamai-GRN: 0.8c771302.1774086030.696f6e9e
+  Cache-Control: public, max-age=722376
+  Date: Sat, 21 Mar 2026 09:40:30 GMT
+  ETag: 0x8DE7ECC24109A97
+  Content-Length: 33294924
+  Content-Type: application/octet-stream
+  Last-Modified: Tue, 10 Mar 2026 17:40:37 GMT
+}
+dotnet-install: Retrieved primary named payload URL from aka.ms link: 'https://
+builds.dotnet.microsoft.com/dotnet/Runtime/8.0.25/dotnet-runtime-8.0.25-win-x64
+.zip'.
+dotnet-install: Downloading using legacy url will not be attempted.
+dotnet-install: Version: '8.0.25'.
+dotnet-install: Get-Product-Version -SpecificVersion "8.0.25" -PackageDownloadL
+ink "https://builds.dotnet.microsoft.com/dotnet/Runtime/8.0.25/dotnet-runtime-8
+.0.25-win-x64.zip"
+dotnet-install: Get-Product-Version-Url -Flattened "True" -AzureFeed "" -Specif
+icVersion "8.0.25" -PackageDownloadLink "https://builds.dotnet.microsoft.com/do
+tnet/Runtime/8.0.25/dotnet-runtime-8.0.25-win-x64.zip"
+dotnet-install: Constructed productVersion link: https://builds.dotnet.microsof
+t.com/dotnet/Runtime/8.0.25/runtime-productVersion.txt
+dotnet-install: Get-Product-Version-Url -Flattened "False" -AzureFeed "" -Speci
+ficVersion "8.0.25" -PackageDownloadLink "https://builds.dotnet.microsoft.com/d
+otnet/Runtime/8.0.25/dotnet-runtime-8.0.25-win-x64.zip"
+dotnet-install: Constructed productVersion link: https://builds.dotnet.microsof
+t.com/dotnet/Runtime/8.0.25/productVersion.txt
+dotnet-install: Checking for the existence of https://builds.dotnet.microsoft.c
+om/dotnet/Runtime/8.0.25/runtime-productVersion.txt
+dotnet-install: Product version: '8.0.25'.
+dotnet-install: Generated aka.ms link https://builds.dotnet.microsoft.com/dotne
+t/Runtime/8.0.25/dotnet-runtime-8.0.25-win-x64.zip with version 8.0.25
+dotnet-install: Checking if the version 8.0.25 is already installed
+dotnet-install: Is-Dotnet-Package-Installed -InstallRoot ".\.dotnet" -RelativeP
+athToPackage "shared\Microsoft.NETCore.App" -SpecificVersion "8.0.25"
+dotnet-install: Is-Dotnet-Package-Installed: DotnetPackagePath=.\.dotnet\shared
+\Microsoft.NETCore.App\8.0.25
+dotnet-install: .NET Core Runtime with version '8.0.25' is already installed.
+dotnet-install: Current process PATH already contains "D:\360MoveData\Users\swq
+yh\Desktop\windows-pet\.dotnet\"
+HOSTFXR=True
+DOTNET_EXE=True

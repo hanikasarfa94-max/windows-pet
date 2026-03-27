@@ -1,0 +1,61 @@
+<Window x:Class="WindowsPet.App.Views.NestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nest"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        SizeToContent="WidthAndHeight"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Call Home" Click="CallHome_Click" />
+            <MenuItem Header="Leave Food" Click="LeaveFood_Click" />
+            <Separator />
+            <MenuItem Header="Leave Note..." Click="LeaveNote_Click" />
+            <MenuItem Header="View Notes" Click="ViewNotes_Click" />
+            <Separator />
+            <MenuItem x:Name="QuietModeItem" Header="Quiet Mode" Click="QuietMode_Click" IsCheckable="True" />
+            <MenuItem x:Name="AffectionateModeItem" Header="Affectionate Mode" Click="AffectionateMode_Click" IsCheckable="True" />
+            <Separator />
+            <MenuItem Header="Return to Nest" Click="ReturnToNest_Click" />
+            <Separator />
+            <MenuItem Header="Exit" Click="Exit_Click" />
+        </ContextMenu>
+    </Window.ContextMenu>
+
+    <Grid>
+        <!-- Nest label -->
+        <TextBlock x:Name="NestLabel"
+                   VerticalAlignment="Top"
+                   HorizontalAlignment="Center"
+                   Margin="0,-22,0,0"
+                   FontSize="11"
+                   Foreground="#AAFFFFFF"
+                   Background="#55000000"
+                   Padding="4,2"
+                   IsHitTestVisible="False"
+                   Text="Home" />
+
+        <!-- Nest sprite -->
+        <Image x:Name="NestImage"
+               Stretch="None"
+               RenderOptions.BitmapScalingMode="NearestNeighbor"
+               RenderOptions.EdgeMode="Aliased" />
+
+        <!-- Memo indicator -->
+        <TextBlock x:Name="MemoIndicator"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Right"
+                   Margin="0,0,-4,2"
+                   FontSize="10"
+                   Foreground="#FFDDAA"
+                   Background="#66000000"
+                   Padding="3,1"
+                   Visibility="Collapsed"
+                   IsHitTestVisible="False" />
+    </Grid>
+</Window>
