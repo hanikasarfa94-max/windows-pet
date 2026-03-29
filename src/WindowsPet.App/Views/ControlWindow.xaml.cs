@@ -4,7 +4,6 @@ using System.Windows.Threading;
 using WindowsPet.Domain.Models;
 using WindowsPet.Engine;
 using WindowsPet.Infrastructure;
-using WindowsPet.Llm;
 
 namespace WindowsPet.App.Views;
 
@@ -13,38 +12,24 @@ public partial class ControlWindow : Window
     private readonly ILifeEngine _engine;
     private readonly IPersistenceService _persistence;
     private readonly AppSettings _settings;
-    private readonly LlmSettings _llmSettings;
-    private LlmService? _llmService;
     private readonly DispatcherTimer _memoryRefreshTimer;
 
     public ControlWindow(
         ILifeEngine engine,
         IPersistenceService persistence,
-        AppSettings settings,
-        LlmSettings llmSettings,
-        LlmService? llmService)
+        AppSettings settings)
     {
         InitializeComponent();
 
         _engine = engine;
         _persistence = persistence;
         _settings = settings;
-        _llmSettings = llmSettings;
-        _llmService = llmService;
 
         // Subscribe to engine state changes
         _engine.StateChanged += OnStateChanged;
 
-        // Subscribe to LLM events
-        if (_llmService != null)
-        {
-            _llmService.ModulationReceived += OnLlmModulation;
-            _llmService.Error += OnLlmError;
-        }
-
         // Initialize UI from current settings
         LoadSettingsToUi();
-        LoadLlmSettingsToUi();
         UpdateStatusDisplay(_engine.CurrentState);
 
         // Refresh memory list every 5 seconds
@@ -135,112 +120,6 @@ public partial class ControlWindow : Window
         MemoryListView.ItemsSource = recent;
     }
 
-    // ── LLM Settings ──────────────────────────────────────────────
-
-    private void LoadLlmSettingsToUi()
-    {
-        EnableLlmCheckBox.IsChecked = _llmSettings.EnableLlm;
-        LlmProviderTextBox.Text = _llmSettings.Provider;
-        LlmApiKeyBox.Password = _llmSettings.ApiKey;
-        LlmBaseUrlTextBox.Text = _llmSettings.BaseUrl;
-        LlmModelTextBox.Text = _llmSettings.Model;
-        LlmTimeoutTextBox.Text = _llmSettings.TimeoutSeconds.ToString();
-        LlmPollIntervalTextBox.Text = _llmSettings.PollIntervalSeconds.ToString();
-        LlmStatusText.Text = _llmService != null ? "Service active" : "Service not started";
-    }
-
-    private async void TestConnection_Click(object sender, RoutedEventArgs e)
-    {
-        LlmStatusText.Text = "Testing connection...";
-
-        try
-        {
-            // Build a temporary provider with current UI values
-            var tempSettings = new LlmSettings
-            {
-                Provider = LlmProviderTextBox.Text,
-                ApiKey = LlmApiKeyBox.Password,
-                BaseUrl = LlmBaseUrlTextBox.Text,
-                Model = LlmModelTextBox.Text,
-                TimeoutSeconds = int.TryParse(LlmTimeoutTextBox.Text, out var t) ? t : 30
-            };
-
-            var provider = LlmService.CreateProvider(tempSettings);
-            bool success = await provider.TestConnectionAsync();
-
-            LlmStatusText.Text = success
-                ? "Connection successful!"
-                : "Connection failed - provider returned false.";
-            LlmStatusText.Foreground = success
-                ? new SolidColorBrush(Color.FromRgb(166, 227, 161))
-                : new SolidColorBrush(Color.FromRgb(243, 139, 168));
-        }
-        catch (Exception ex)
-        {
-            LlmStatusText.Text = $"Connection error: {ex.Message}";
-            LlmStatusText.Foreground = new SolidColorBrush(Color.FromRgb(243, 139, 168));
-        }
-    }
-
-    private async void SaveLlmSettings_Click(object sender, RoutedEventArgs e)
-    {
-        // Update settings from UI
-        _llmSettings.EnableLlm = EnableLlmCheckBox.IsChecked == true;
-        _llmSettings.Provider = LlmProviderTextBox.Text;
-        _llmSettings.BaseUrl = LlmBaseUrlTextBox.Text;
-        _llmSettings.Model = LlmModelTextBox.Text;
-        _llmSettings.TimeoutSeconds = int.TryParse(LlmTimeoutTextBox.Text, out var timeout) ? timeout : 30;
-        _llmSettings.PollIntervalSeconds = double.TryParse(LlmPollIntervalTextBox.Text, out var poll) ? poll : 60;
-
-        // Also sync the enable flag to AppSettings
-        _settings.EnableLlm = _llmSettings.EnableLlm;
-        _settings.LlmProvider = _llmSettings.Provider;
-        _settings.LlmBaseUrl = _llmSettings.BaseUrl;
-        _settings.LlmModel = _llmSettings.Model;
-        _settings.LlmTimeoutSeconds = _llmSettings.TimeoutSeconds;
-
-        try
-        {
-            await _persistence.SaveLlmSettingsAsync(_llmSettings);
-            await _persistence.SaveSettingsAsync(_settings);
-
-            // Save API key separately
-            string apiKey = LlmApiKeyBox.Password;
-            if (!string.IsNullOrWhiteSpace(apiKey))
-            {
-                await _persistence.SaveApiKeyAsync(apiKey);
-                _llmSettings.ApiKey = apiKey;
-            }
-
-            LlmStatusText.Text = "LLM settings saved successfully.";
-            LlmStatusText.Foreground = new SolidColorBrush(Color.FromRgb(166, 227, 161));
-        }
-        catch (Exception ex)
-        {
-            LlmStatusText.Text = $"Error saving settings: {ex.Message}";
-            LlmStatusText.Foreground = new SolidColorBrush(Color.FromRgb(243, 139, 168));
-        }
-    }
-
-    private void OnLlmModulation(LlmModulation modulation)
-    {
-        Dispatcher.BeginInvoke(() =>
-        {
-            LlmLastResponseText.Text =
-                $"GoalBias={modulation.GoalBias:F2}, MoodShift={modulation.MoodShift:F2}, " +
-                $"Speech=\"{modulation.SpeechIntent ?? "none"}\", Duration={modulation.DurationSec:F1}s";
-        });
-    }
-
-    private void OnLlmError(string error)
-    {
-        Dispatcher.BeginInvoke(() =>
-        {
-            LlmLastResponseText.Text = $"Error: {error}";
-            LlmLastResponseText.Foreground = new SolidColorBrush(Color.FromRgb(243, 139, 168));
-        });
-    }
-
     // ── App Settings ──────────────────────────────────────────────
 
     private void LoadSettingsToUi()
@@ -248,6 +127,9 @@ public partial class ControlWindow : Window
         PetScaleSlider.Value = _settings.PetScale;
         PetScaleValueText.Text = $"{_settings.PetScale:F0}x";
         EnableUtterancesCheckBox.IsChecked = _settings.EnableUtterances;
+        EnableVisualEffectsCheckBox.IsChecked = _settings.EnableVisualEffects;
+        VisualEffectIntensitySlider.Value = _settings.VisualEffectIntensity;
+        VisualEffectIntensityValueText.Text = $"{_settings.VisualEffectIntensity:F1}x";
         TopMostCheckBox.IsChecked = _settings.TopMost;
         ShowDebugWindowCheckBox.IsChecked = _settings.ShowDebugWindow;
     }
@@ -260,10 +142,20 @@ public partial class ControlWindow : Window
         }
     }
 
+    private void VisualEffectIntensitySlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (VisualEffectIntensityValueText != null)
+        {
+            VisualEffectIntensityValueText.Text = $"{e.NewValue:F1}x";
+        }
+    }
+
     private async void SaveSettings_Click(object sender, RoutedEventArgs e)
     {
         _settings.PetScale = PetScaleSlider.Value;
         _settings.EnableUtterances = EnableUtterancesCheckBox.IsChecked == true;
+        _settings.EnableVisualEffects = EnableVisualEffectsCheckBox.IsChecked == true;
+        _settings.VisualEffectIntensity = VisualEffectIntensitySlider.Value;
         _settings.TopMost = TopMostCheckBox.IsChecked == true;
         _settings.ShowDebugWindow = ShowDebugWindowCheckBox.IsChecked == true;
 
@@ -334,7 +226,7 @@ public partial class ControlWindow : Window
 
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
     {
-        // Don't actually close — just hide. Debug window is optional.
+        // Don't actually close �?just hide. Debug window is optional.
         e.Cancel = true;
         Hide();
     }
@@ -344,11 +236,5 @@ public partial class ControlWindow : Window
         // Called during app shutdown to actually close
         _memoryRefreshTimer.Stop();
         _engine.StateChanged -= OnStateChanged;
-
-        if (_llmService != null)
-        {
-            _llmService.ModulationReceived -= OnLlmModulation;
-            _llmService.Error -= OnLlmError;
-        }
     }
 }

@@ -1,6 +1,8 @@
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Effects;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using WindowsPet.Domain.Enums;
@@ -24,6 +26,8 @@ public partial class PetWindow : Window
     private bool _dialogueInputVisible;
     private string? _lastQuestion;
     private string? _lastReply;
+    private double _visualTime;
+    private readonly DropShadowEffect _petGlow = new();
 
     [StructLayout(LayoutKind.Sequential)]
     private struct POINT { public int X; public int Y; }
@@ -39,6 +43,13 @@ public partial class PetWindow : Window
         _animController = animController;
         _renderer = renderer;
         _settings = settings;
+
+        _petGlow.BlurRadius = 10;
+        _petGlow.ShadowDepth = 0;
+        _petGlow.Opacity = 0.6;
+        _petGlow.Color = Color.FromRgb(140, 140, 140);
+        if (_settings.EnableVisualEffects)
+            PetImage.Effect = _petGlow;
 
         Topmost = _settings.TopMost;
         DeepSleepMenuItem.IsEnabled = !_engine.IsInDeepSleep;
@@ -123,7 +134,9 @@ public partial class PetWindow : Window
         double delta = Math.Min((now - _lastRenderTime).TotalSeconds, 0.5);
         _lastRenderTime = now;
         _animController.Update(delta);
+        _visualTime += delta;
         RenderCurrentFrame();
+        UpdateVisualEffects(delta);
     }
 
     private void OnMouseTrackTick(object? sender, EventArgs e)
@@ -138,6 +151,62 @@ public partial class PetWindow : Window
         var frame = _animController.GetCurrentFrame();
         var bitmap = _renderer.RenderFrame(frame, facing, _settings.PetScale);
         PetImage.Source = bitmap;
+    }
+
+    private void UpdateVisualEffects(double deltaSeconds)
+    {
+        if (!_settings.EnableVisualEffects)
+        {
+            GroundShadow.Opacity = 0.5;
+            MoodAura.Opacity = 0;
+            PetScaleTransform.ScaleX = 1;
+            PetScaleTransform.ScaleY = 1;
+            PetBobTransform.X = 0;
+            PetBobTransform.Y = 0;
+            PetImage.Effect = null;
+            return;
+        }
+
+        double intensity = Math.Clamp(_settings.VisualEffectIntensity, 0.0, 2.0);
+        var state = _engine.CurrentState;
+        bool highMotion = state.CurrentAnimation is AnimationState.Run or AnimationState.Pounce;
+
+        double breath = Math.Sin(_visualTime * 2.2) * 0.012 * intensity;
+        double bob = Math.Sin(_visualTime * 3.0) * (highMotion ? 1.2 : 0.6) * intensity;
+        double jitter = state.CurrentMood == MoodType.Anxious ? (Math.Sin(_visualTime * 35.0) * 0.6 * intensity) : 0.0;
+
+        PetScaleTransform.ScaleX = 1.0 + breath;
+        PetScaleTransform.ScaleY = 1.0 - breath * 0.7;
+        PetBobTransform.Y = -bob;
+        PetBobTransform.X = jitter;
+
+        double shadowScale = 1.0 - Math.Abs(bob) / 6.0;
+        GroundShadow.Width = 72 * Math.Clamp(shadowScale, 0.8, 1.1);
+        GroundShadow.Opacity = Math.Clamp(0.28 + state.Arousal * 0.20 + intensity * 0.10, 0.18, 0.68);
+
+        Color auraColor = GetMoodAuraColor(state.CurrentMood);
+        MoodAuraInner.Color = Color.FromArgb(96, auraColor.R, auraColor.G, auraColor.B);
+        MoodAura.Opacity = Math.Clamp(0.10 + state.Mood * 0.25 * intensity, 0.0, 0.42);
+
+        _petGlow.Color = auraColor;
+        _petGlow.BlurRadius = 8 + (state.Arousal * 8 + intensity * 4);
+        _petGlow.Opacity = Math.Clamp(0.18 + state.Mood * 0.42, 0.12, 0.68);
+        PetImage.Effect = _petGlow;
+    }
+
+    private static Color GetMoodAuraColor(MoodType mood)
+    {
+        return mood switch
+        {
+            MoodType.Happy => Color.FromRgb(255, 205, 90),
+            MoodType.Playful => Color.FromRgb(255, 150, 100),
+            MoodType.Sleepy => Color.FromRgb(140, 170, 255),
+            MoodType.Hungry => Color.FromRgb(255, 170, 120),
+            MoodType.Lonely => Color.FromRgb(160, 200, 255),
+            MoodType.Anxious => Color.FromRgb(255, 120, 120),
+            MoodType.Sad => Color.FromRgb(140, 170, 210),
+            _ => Color.FromRgb(170, 170, 170)
+        };
     }
 
     // ── Speech bubble ─────────────────────────────────────────
@@ -203,7 +272,7 @@ public partial class PetWindow : Window
                     // Show thinking indicator
                     ShowSpeechBubble("...");
 
-                    // Send dialogue to the soul (async — allows LLM call)
+                    // Send dialogue to the soul (async �?allows LLM call)
                     string reply = await _engine.SendDialogueAsync(text);
                     _lastReply = reply;
 

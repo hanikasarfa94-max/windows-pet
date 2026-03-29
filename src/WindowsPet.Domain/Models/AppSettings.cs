@@ -16,21 +16,6 @@ public class AppSettings
     [JsonPropertyName("enableUtterances")]
     public bool EnableUtterances { get; set; } = true;
 
-    [JsonPropertyName("enableLlm")]
-    public bool EnableLlm { get; set; } = false;
-
-    [JsonPropertyName("llmProvider")]
-    public string LlmProvider { get; set; } = "deepseek";
-
-    [JsonPropertyName("llmBaseUrl")]
-    public string LlmBaseUrl { get; set; } = "https://api.deepseek.com";
-
-    [JsonPropertyName("llmModel")]
-    public string LlmModel { get; set; } = "deepseek-chat";
-
-    [JsonPropertyName("llmTimeoutSeconds")]
-    public int LlmTimeoutSeconds { get; set; } = 30;
-
     [JsonPropertyName("topMost")]
     public bool TopMost { get; set; } = true;
 
@@ -42,4 +27,9 @@ public class AppSettings
 
     [JsonPropertyName("nestScale")]
     public double NestScale { get; set; } = 4.0;
+    [JsonPropertyName("enableVisualEffects")]
+    public bool EnableVisualEffects { get; set; } = true;
+
+    [JsonPropertyName("visualEffectIntensity")]
+    public double VisualEffectIntensity { get; set; } = 1.0;
 }

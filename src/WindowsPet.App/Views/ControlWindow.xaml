@@ -40,15 +40,6 @@
             <Setter Property="FontSize" Value="13" />
         </Style>
 
-        <Style TargetType="PasswordBox">
-            <Setter Property="Background" Value="#FF313244" />
-            <Setter Property="Foreground" Value="#FFCDD6F4" />
-            <Setter Property="BorderBrush" Value="#FF45475A" />
-            <Setter Property="Padding" Value="4,3" />
-            <Setter Property="Margin" Value="4" />
-            <Setter Property="FontSize" Value="13" />
-        </Style>
-
         <Style TargetType="CheckBox">
             <Setter Property="Foreground" Value="#FFCDD6F4" />
             <Setter Property="Margin" Value="4" />
@@ -171,45 +162,7 @@
             </Grid>
         </TabItem>
 
-        <!-- Tab 3: LLM Settings -->
-        <TabItem Header="LLM">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="10">
-                    <CheckBox x:Name="EnableLlmCheckBox" Content="Enable LLM" Margin="4,4,4,8" />
-
-                    <TextBlock Text="Provider" Margin="4,4,4,0" />
-                    <TextBox x:Name="LlmProviderTextBox" />
-
-                    <TextBlock Text="API Key" Margin="4,8,4,0" />
-                    <PasswordBox x:Name="LlmApiKeyBox" />
-
-                    <TextBlock Text="Base URL" Margin="4,8,4,0" />
-                    <TextBox x:Name="LlmBaseUrlTextBox" />
-
-                    <TextBlock Text="Model" Margin="4,8,4,0" />
-                    <TextBox x:Name="LlmModelTextBox" />
-
-                    <TextBlock Text="Timeout (seconds)" Margin="4,8,4,0" />
-                    <TextBox x:Name="LlmTimeoutTextBox" />
-
-                    <TextBlock Text="Poll Interval (seconds)" Margin="4,8,4,0" />
-                    <TextBox x:Name="LlmPollIntervalTextBox" />
-
-                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                        <Button Content="Test Connection" Click="TestConnection_Click" />
-                        <Button Content="Save LLM Settings" Click="SaveLlmSettings_Click" />
-                    </StackPanel>
-
-                    <TextBlock Text="Connection Status:" Margin="4,12,4,0" FontWeight="SemiBold" />
-                    <TextBlock x:Name="LlmStatusText" Margin="4" Foreground="#FFA6ADC8" TextWrapping="Wrap" />
-
-                    <TextBlock Text="Last LLM Response / Error:" Margin="4,8,4,0" FontWeight="SemiBold" />
-                    <TextBlock x:Name="LlmLastResponseText" Margin="4" Foreground="#FFA6ADC8" TextWrapping="Wrap" />
-                </StackPanel>
-            </ScrollViewer>
-        </TabItem>
-
-        <!-- Tab 4: Settings -->
+        <!-- Tab 3: Settings -->
         <TabItem Header="Settings">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="10">
@@ -222,6 +175,16 @@
                     </StackPanel>
 
                     <CheckBox x:Name="EnableUtterancesCheckBox" Content="Enable Utterances" Margin="4,8" />
+                    <CheckBox x:Name="EnableVisualEffectsCheckBox" Content="Enable Visual Effects" Margin="4,4" />
+
+                    <TextBlock Text="Visual Effect Intensity" Margin="4,6,4,0" />
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <Slider x:Name="VisualEffectIntensitySlider" Minimum="0" Maximum="2" Width="200"
+                                TickFrequency="0.1" IsSnapToTickEnabled="False"
+                                ValueChanged="VisualEffectIntensitySlider_ValueChanged" />
+                        <TextBlock x:Name="VisualEffectIntensityValueText" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+
                     <CheckBox x:Name="TopMostCheckBox" Content="Always On Top" Margin="4,4" />
                     <CheckBox x:Name="ShowDebugWindowCheckBox" Content="Show Debug Window on Startup" Margin="4,4" />
 
