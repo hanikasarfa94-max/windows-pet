@@ -86,56 +86,12 @@
             </TextBlock.Effect>
         </TextBlock>
 
-        <!-- Pet visual stack -->
-        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom">
-            <!-- Ground contact shadow -->
-            <Ellipse x:Name="GroundShadow"
-                     Width="72"
-                     Height="16"
-                     Fill="#66000000"
-                     VerticalAlignment="Bottom"
-                     Margin="0,0,0,4"
-                     IsHitTestVisible="False">
-                <Ellipse.Effect>
-                    <BlurEffect Radius="6" />
-                </Ellipse.Effect>
-            </Ellipse>
-
-            <!-- Mood aura glow -->
-            <Ellipse x:Name="MoodAura"
-                     Width="110"
-                     Height="110"
-                     Opacity="0.0"
-                     IsHitTestVisible="False"
-                     VerticalAlignment="Center"
-                     HorizontalAlignment="Center">
-                <Ellipse.Fill>
-                    <RadialGradientBrush GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                        <GradientStop x:Name="MoodAuraInner" Color="#66A0A0A0" Offset="0" />
-                        <GradientStop Color="#00A0A0A0" Offset="1" />
-                    </RadialGradientBrush>
-                </Ellipse.Fill>
-                <Ellipse.Effect>
-                    <BlurEffect Radius="10" />
-                </Ellipse.Effect>
-            </Ellipse>
-
-            <!-- Pet sprite image -->
-            <Image x:Name="PetImage"
-                   Stretch="None"
-                   RenderOptions.BitmapScalingMode="NearestNeighbor"
-                   RenderOptions.EdgeMode="Aliased"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Bottom"
-                   RenderTransformOrigin="0.5,0.75">
-                <Image.RenderTransform>
-                    <TransformGroup>
-                        <ScaleTransform x:Name="PetScaleTransform" ScaleX="1" ScaleY="1" />
-                        <TranslateTransform x:Name="PetBobTransform" X="0" Y="0" />
-                    </TransformGroup>
-                </Image.RenderTransform>
-            </Image>
-        </Grid>
+        <!-- Pet sprite image -->
+        <Image x:Name="PetImage"
+               Grid.Row="1"
+               Stretch="None"
+               RenderOptions.BitmapScalingMode="NearestNeighbor"
+               RenderOptions.EdgeMode="Aliased" />
 
         <!-- Inline dialogue input (appears below the pet when clicked) -->
         <Border x:Name="DialogueInputBorder"
